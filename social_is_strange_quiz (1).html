@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Social is strange quiz</title>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Karla:wght@400;700&family=Patrick+Hand&display=swap" rel="stylesheet">
+<style>
+:root{--sky1:#33427a;--sky2:#7f8cc0;--ink:#f6f1e6;--paper:#f5efe1;--pen:#1c2340;--blue:#2f8fd1;--pink:#d6336c;--amber:#f0b34a;--teal:#1f8a7a;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0);padding-bottom:env(safe-area-inset-bottom,0)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--sky1:#0c1226;--sky2:#27345e}}
+:root[data-theme="dark"]{--sky1:#0c1226;--sky2:#27345e}
+html{height:100%}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;min-height:100%;color:var(--ink);font:1.0625rem/1.5 Karla,"Segoe UI",system-ui,sans-serif;overflow-x:hidden;background-color:var(--sky1);
+background:radial-gradient(0.09375rem 0.09375rem at 1.875rem 2.5rem,#fffa,transparent),radial-gradient(0.09375rem 0.09375rem at 6.875rem 5.625rem,#fff8,transparent),radial-gradient(ellipse at 15% 0,rgba(63,167,214,.3),transparent 55%),linear-gradient(var(--sky1),var(--sky2));background-size:10rem 8.125rem,10rem 8.125rem,auto,auto}
+button{font:inherit}
+button:focus-visible{outline:0.1875rem solid var(--blue);outline-offset:0.1875rem}
+/* butterfly (line art, always readable: dark halo + white line) */
+.bfs{display:block;width:100%;height:100%;overflow:visible;filter:drop-shadow(0 0 0.09375rem #0a1030) drop-shadow(0 0 0.35rem rgba(63,167,214,.45))}
+.bfs path{fill:rgba(246,241,230,.04);stroke:#f6f1e6;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.bfs .sk{fill:none;stroke:#f6f1e6;stroke-width:1.25;opacity:.68}
+.bfs .vn,.bfs .bd{fill:none}
+.bfs .vn{stroke-width:1.65;opacity:.92}
+.bfs .wl,.bfs .wr{transform-origin:50px 55px;transform-box:view-box;will-change:transform;animation:wing 3.4s cubic-bezier(.45,0,.55,1) infinite}
+.bfs.fast .wl,.bfs.fast .wr{animation-duration:.6s}
+.bfs.still .wl,.bfs.still .wr{animation:none}
+@keyframes wing{0%,56%,100%{transform:scaleX(1) skewY(0deg)}63%{transform:scaleX(.32) skewY(7deg)}70%{transform:scaleX(1) skewY(0deg)}77%{transform:scaleX(.34) skewY(6deg)}84%{transform:scaleX(1) skewY(0deg)}}
+/* header */
+.wrap{max-width:40rem;margin:0 auto;padding:0.875rem 0.875rem 2.5rem;display:none}
+header{display:flex;align-items:center;gap:0.75rem}
+header h1{font:700 clamp(1.5rem,7vw,2.125rem)/1 Caveat,"Comic Sans MS",cursive;margin:0;flex:1}
+.bfw{position:relative;z-index:3;width:3.125rem;height:3.125rem;flex:none;border-radius:50%;background:#0f1630;box-shadow:0 0 0 0.125rem #ffffff55,0 0.375rem 1rem rgba(0,0,0,.4);padding:0.375rem}
+.bfw.fly{animation:fly 1.8s cubic-bezier(.4,0,.2,1)}
+.bfw.fly .bfs .wl,.bfw.fly .bfs .wr{animation:wing .52s ease-in-out 3}
+@keyframes fly{0%{transform:none;opacity:1}22%{transform:translate(0,-0.375rem) scale(1.1)}60%{transform:translate(4.375rem,-5.625rem) scale(.5) rotate(25deg);opacity:0}61%{transform:translate(-3.75rem,4.375rem) scale(.5) rotate(-25deg);opacity:0}100%{transform:none;opacity:1}}
+.bfw.spin{animation:spin 1.5s cubic-bezier(.45,0,.25,1)}
+@keyframes spin{to{transform:rotate(-360deg)}}
+.link{background:none;border:0.125rem solid var(--ink);color:var(--ink);border-radius:1.25rem;padding:0.375rem 0.875rem;min-height:2.5rem;cursor:pointer}
+.hide{display:none}
+.dots{display:flex;flex-wrap:wrap;gap:0.25rem;margin:0.875rem 0 1.125rem}
+.dots i{width:0.6875rem;height:0.6875rem;border-radius:50%;background:#ffffff30;border:0.0625rem solid #ffffff55;transition:background-color .2s}
+.dots .c{background:var(--blue);border-color:var(--blue)}.dots .w{background:var(--pink);border-color:var(--pink)}
+.dots .s{background:var(--amber);border-color:var(--amber)}.dots .n{outline:0.125rem solid var(--ink);outline-offset:0.125rem}
+/* card */
+.card{position:relative;background:var(--paper);color:var(--pen);padding:1.625rem 1.125rem 1.375rem;border-radius:0.1875rem;transform:rotate(-.5deg);box-shadow:0 1.25rem 2.5rem rgba(0,0,0,.45),inset 0 -2.875rem 0 -1.875rem #e7dfcb}
+.card::before{content:"";position:absolute;top:-0.8125rem;left:50%;width:6rem;height:1.75rem;margin-left:-3rem;background:rgba(240,179,74,.75);transform:rotate(-3deg)}
+.part{font:700 1.5rem/1.1 Caveat,cursive;display:inline-block;padding:0 0.5rem;border-bottom:0.25rem solid var(--blue);transform:rotate(-1.5deg)}
+.p1{border-color:var(--pink)}.p2{border-color:var(--amber)}
+.qn{float:right;font:700 1.5rem Caveat,cursive;opacity:.7}
+.tag{display:inline-block;font-size:0.875rem;background:var(--pen);color:var(--paper);padding:0.0625rem 0.625rem;border-radius:0.625rem;margin-top:0.5rem}
+.q{margin:0.875rem 0 0.375rem;font-size:1.1875rem;font-weight:700;white-space:pre-line}
+.ar p{margin:0.5rem 0;padding:0.5rem 0.75rem;background:#fff;border-left:0.3125rem solid var(--pen)}
+.ar b{font-family:Caveat,cursive;font-size:1.375rem;margin-right:0.375rem}
+.opt{position:relative;display:flex;gap:0.75rem;align-items:flex-start;width:100%;text-align:left;background:#fff;color:var(--pen);border:0.125rem solid var(--pen);border-radius:0.125rem 0.75rem 0.125rem 0.75rem;padding:0.75rem 0.875rem;min-height:3.25rem;margin-top:0.625rem;cursor:pointer;box-shadow:0.1875rem 0.1875rem 0 var(--pen);transition:transform .1s,box-shadow .1s,background-color .2s,border-color .2s}
+.opt:active{transform:translate(0.125rem,0.125rem);box-shadow:0.0625rem 0.0625rem 0 var(--pen)}
+.opt b{flex:none;width:1.875rem;height:1.875rem;border-radius:50%;border:0.125rem solid var(--pen);display:grid;place-items:center;font:700 1.25rem Caveat,cursive}
+.opt.ok{background:#d6f1e9;border-color:var(--teal);box-shadow:0.1875rem 0.1875rem 0 var(--teal)}
+.opt.ok b{background:var(--teal);border-color:var(--teal);color:#fff}
+.opt.bad{background:#fbdbe6;border-color:var(--pink);box-shadow:0.1875rem 0.1875rem 0 var(--pink)}
+.opt.bad b{background:var(--pink);border-color:var(--pink);color:#fff}
+.opt:disabled{cursor:default}
+.opt.fallen{animation:optFall .72s cubic-bezier(.55,.06,.68,.19) both;pointer-events:none}
+.opt.rising{animation:optRise 1.2s cubic-bezier(.16,1,.3,1) both}
+@keyframes optFall{0%{transform:none;opacity:1}20%{transform:translateY(0.5rem) rotate(-1.5deg);opacity:.95}100%{transform:translateY(8.75rem) rotate(4deg);opacity:0;visibility:hidden}}
+@keyframes optRise{0%{transform:translateY(8.75rem) scale(.96) rotate(4deg);opacity:0;filter:blur(4px);visibility:visible}55%{transform:translateY(-0.3rem) scale(1.01) rotate(-.6deg);opacity:.92;filter:blur(1px)}100%{transform:none;opacity:1;filter:none;visibility:visible}}
+.note{margin-top:1rem;padding:0.75rem 0.875rem;background:#fff8d8;border:0.125rem dashed var(--pen);transform:rotate(.4deg);animation:noteIn .26s ease-out}
+@keyframes noteIn{from{opacity:0;transform:rotate(.4deg) translateY(0.375rem)}}
+.note b{font:700 1.5rem Caveat,cursive;display:block}
+.row{display:flex;flex-wrap:wrap;gap:0.625rem;margin-top:1.125rem}
+.btn{font-weight:700;font-size:1.0625rem;min-height:3rem;padding:0.625rem 1.375rem;border-radius:1.625rem;border:0.125rem solid var(--pen);background:transparent;color:var(--pen);cursor:pointer;transition:transform .12s}
+.btn:active{transform:scale(.97)}
+.btn.main{background:var(--blue);border-color:var(--blue);color:#fff;margin-left:auto}
+.btn.rw{background:var(--pink);border-color:var(--pink);color:#fff}
+.big{font:700 4.75rem/1 Caveat,cursive;color:var(--blue);margin:0.375rem 0}
+.big small{font-size:2.125rem;color:var(--pen)}
+.sum{list-style:none;padding:0;margin:0.75rem 0}
+.sum li{display:flex;justify-content:space-between;padding:0.375rem 0;border-bottom:0.125rem dotted #1c234055}
+h2{font:700 2.375rem/1.05 Caveat,cursive;margin:0.5rem 0}
+/* loading screen: the spiral, redrawn */
+#loader{position:fixed;inset:0;z-index:100;background:#fff;display:grid;place-items:center;cursor:pointer}
+#sp svg{width:min(88vw,26.875rem);height:auto;overflow:visible}
+#sp .bo{opacity:0;animation:bo .45s steps(1,end) infinite}
+#sp .bo:nth-child(2){animation-delay:-.15s}#sp .bo:nth-child(3){animation-delay:-.3s}
+@keyframes bo{0%{opacity:1}33.3%,100%{opacity:0}}
+#sp .ln{fill:none;stroke:#111;stroke-width:13;stroke-linecap:round;stroke-linejoin:round}
+#sp .ball{fill:#fff;stroke:#111;stroke-width:9}
+#sp .x{stroke:#c9372a;stroke-width:8;stroke-linecap:round}
+#sp text{font:400 3.875rem "Patrick Hand","Comic Sans MS",cursive;fill:#111;text-anchor:middle}
+/* menu */
+#menu{position:fixed;inset:0;z-index:50;overflow:auto;padding:max(1.75rem,env(safe-area-inset-top)) 1.625rem 1.875rem;
+background:radial-gradient(ellipse at 80% 100%,rgba(240,179,74,.22),transparent 55%),radial-gradient(ellipse at 20% 0,rgba(63,167,214,.25),transparent 60%),linear-gradient(#070b1c,#16224a 70%,#2a3a6a)}
+#menu::after{content:"";position:fixed;inset:0;pointer-events:none;opacity:.09;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E")}
+.mi-in{position:relative;z-index:2;max-width:35rem;margin:0 auto;min-height:100%;display:flex;flex-direction:column;justify-content:center;padding:1.25rem 0}
+#menu h1{font:700 clamp(3.375rem,15vw,6rem)/.92 Caveat,"Comic Sans MS",cursive;margin:0;transform:rotate(-2deg);text-shadow:0 0 1.75rem rgba(47,143,209,.5),0 0.1875rem 0 #0a1030}
+.ul{display:block;width:min(100%,22.5rem);height:1rem;margin:0.125rem 0 0.625rem;overflow:visible}
+.ul path{fill:none;stroke:var(--blue);stroke-width:5;stroke-linecap:round;stroke-dasharray:340;stroke-dashoffset:340}
+#menu .sub{margin:0 0 1.625rem;color:rgba(246,241,230,.75)}
+.mi{display:flex;align-items:center;gap:0.625rem;background:none;border:0;color:rgba(246,241,230,.5);font:700 2.625rem/1.15 Caveat,cursive;padding:0.25rem 0;min-height:3.5rem;cursor:pointer;text-align:left;transition:color .25s,transform .3s cubic-bezier(.2,.8,.2,1)}
+.mi .mk{width:2.125rem;height:2.125rem;flex:none;opacity:0;transform:translateX(-0.75rem) rotate(-25deg);transition:opacity .25s,transform .3s cubic-bezier(.2,.8,.2,1)}
+.mi.sel{color:#fff;transform:translateX(0.375rem)}
+.mi.sel .mk{opacity:1;transform:none}
+#help{margin:0.75rem 0 0;max-width:26.25rem;color:var(--pen);background:var(--paper);padding:0.875rem 1rem;transform:rotate(1deg);box-shadow:0 0.75rem 1.75rem rgba(0,0,0,.45)}
+#help ul{margin:0.375rem 0 0;padding-left:1.25rem}
+.foot{margin-top:1.625rem;font-size:0.875rem;color:rgba(246,241,230,.55)}
+#flyer{position:absolute;z-index:1;width:5.25rem;height:5.25rem;left:0;top:0;pointer-events:none;animation:drift 18s linear infinite}
+@keyframes drift{0%{transform:translate(-12vw,70vh) rotate(10deg)}20%{transform:translate(18vw,48vh) rotate(-8deg)}45%{transform:translate(52vw,60vh) rotate(14deg)}70%{transform:translate(78vw,28vh) rotate(-10deg)}100%{transform:translate(112vw,8vh) rotate(8deg)}}
+.lh{position:absolute;z-index:1;right:-0.625rem;bottom:0;width:min(46vw,14.375rem);opacity:.9;pointer-events:none}
+.lh .beam{transform-origin:8.1875rem 2.75rem;animation:beam 7s ease-in-out infinite}
+@keyframes beam{0%,100%{opacity:.15}50%{opacity:.5}}
+.rv{opacity:0}
+#menu.on .rv{animation:rv 1s cubic-bezier(.22,1,.36,1) both;animation-delay:calc(var(--i)*130ms)}
+@keyframes rv{from{opacity:0;transform:translateY(1rem)}to{opacity:1}}
+#menu.on .ul path{animation:draw 1.4s .65s cubic-bezier(.22,1,.36,1) forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+/* camera moment */
+#cam{position:fixed;inset:0;z-index:90;display:none;place-items:center;background:rgba(3,5,12,.9)}
+#cam svg{width:min(66vw,20rem);height:auto;overflow:visible}
+#cam .cm path,#cam .cm circle{fill:none;stroke:#f4efe6;stroke-width:4;stroke-linecap:round;stroke-linejoin:round}
+#cam .cm .fill{fill:rgba(244,239,230,.1)}
+#cam .cm .lite{fill:rgba(244,239,230,.82)}
+#cam .jt{animation:jt .4s steps(1,end) infinite}
+@keyframes jt{0%{transform:translate(0,0) rotate(0)}33%{transform:translate(0.0875rem,-0.0625rem) rotate(.35deg)}66%{transform:translate(-0.075rem,0.0625rem) rotate(-.3deg)}}
+#cam .burst{opacity:0;transform-box:fill-box;transform-origin:center}
+#cam .burst path{stroke-width:4}
+#cam .flash{position:fixed;inset:0;background:#fff;opacity:0;pointer-events:none}
+/* rewind */
+#rw{position:fixed;inset:0;z-index:95;display:none;place-items:start center;padding-top:max(1rem,3vh);pointer-events:none;
+background:radial-gradient(circle at 50% 50%,rgba(47,143,209,.08) 25%,rgba(20,42,108,.34) 72%,rgba(5,9,32,.68) 100%);backdrop-filter:blur(2px) saturate(1.4) hue-rotate(-14deg);-webkit-backdrop-filter:blur(2px) saturate(1.4) hue-rotate(-14deg)}
+#rw .wh{width:min(42vw,10.625rem);height:auto;filter:drop-shadow(0 0 0.875rem rgba(120,170,255,.7))}
+#rw .lb{font:700 2.125rem/1 Caveat,cursive;color:#fff;text-align:center;margin-top:0.375rem;text-shadow:0 0.125rem 0.75rem #000}
+#rw .ring,#rw .hand{transform-box:view-box;transform-origin:3.75rem 3.75rem}
+@media (prefers-reduced-motion:reduce){.bfs .wl,.bfs .wr,#sp .bo,#flyer,.lh .beam,#cam .jt,.opt,.note{animation:none!important}#sp .bo:first-child{opacity:1}.rv{opacity:1!important}.ul path{stroke-dashoffset:0!important}}
+
+html{font-size:clamp(16px,.5vw + 13px,24px)}
+body{font-size:1.0625rem}
+.bfw{background:none;box-shadow:none;padding:0;width:3.6rem;height:3.6rem;border-radius:0}
+.bfs{filter:drop-shadow(0 0 .1rem #0a1030) drop-shadow(0 0 .35rem rgba(10,16,48,.8))}
+.wrap{position:relative;z-index:1;min-height:100vh;min-height:100dvh;max-width:52rem;padding:1.1rem 1.1rem 2rem;flex-direction:column}
+main{flex:1;display:flex;flex-direction:column;justify-content:center;padding-bottom:1.5rem}
+header h1{font-size:clamp(1.6rem,3.4vw,2.4rem)}
+.dots{display:grid;grid-template-columns:repeat(20,1fr);gap:.28rem;margin:1rem 0 1.6rem}
+.dots i{width:auto;height:.55rem;border-radius:.3rem}
+.dots .n{outline-offset:.12rem}
+.card{padding:1.7rem 1.4rem 1.5rem}
+.ch{display:flex;justify-content:space-between;align-items:flex-end;gap:.6rem;flex-wrap:wrap}
+.qn{float:none;font-size:1.5rem}
+.tag{margin-top:.6rem}
+.q{font-size:1.2rem;line-height:1.4}
+.opt{min-height:3.3rem;font-size:1rem}
+@media (hover:hover){.opt:not(:disabled):hover{transform:translate(-1px,-1px);box-shadow:.28rem .28rem 0 var(--pen)}.btn:hover{filter:brightness(1.08)}}
+#scene{position:fixed;z-index:0;right:0;bottom:0;width:clamp(8rem,20vw,20rem);opacity:.4;display:none;pointer-events:none}
+@media (min-width:900px){#scene.on{display:block}}
+#loader{background:radial-gradient(circle at 50% 48%,#12204a 0,#05070f 68%)}
+.lbf{width:min(42vmin,13rem);aspect-ratio:1;will-change:transform,opacity;animation:bfc 3.6s cubic-bezier(.42,0,.58,1) infinite}
+.bfs.loop .wl,.bfs.loop .wr{animation:wingl 3.6s cubic-bezier(.45,0,.55,1) infinite}
+@keyframes wingl{0%,100%{transform:scaleX(1) skewY(0deg)}14%{transform:scaleX(.32) skewY(8deg)}28%{transform:scaleX(1) skewY(0deg)}42%{transform:scaleX(.35) skewY(7deg)}56%{transform:scaleX(1) skewY(0deg)}70%{transform:scaleX(.4) skewY(6deg)}84%{transform:scaleX(1) skewY(0deg)}}
+@keyframes bfc{0%{transform:translate(0,0) rotate(0deg) scale(1);opacity:1}35%{transform:translate(6%,-8%) rotate(10deg) scale(1.04);opacity:1}65%{transform:translate(28%,-65%) rotate(28deg) scale(.68);opacity:0}66%{transform:translate(-28%,55%) rotate(-20deg) scale(.68);opacity:0}100%{transform:translate(0,0) rotate(0deg) scale(1);opacity:1}}
+#cam{background:rgba(3,5,12,.74)}
+#cam svg{width:clamp(14rem,34vmin,26rem)}
+#rw .rwcard{background:none;border-radius:0;padding:0;width:min(34vw,9rem);box-shadow:none;opacity:0;text-align:center}
+#rw .rwcard svg{display:block;width:100%;height:auto;overflow:visible;filter:drop-shadow(0 0 14px rgba(76,170,230,.8))}
+#rw #sp .ln{stroke:rgba(246,241,230,.9)}
+#rw #sp .ball{fill:rgba(15,22,48,.75);stroke:#f6f1e6}
+#rw #sp .x{stroke:#ff6b8b}
+#rw #sp text{display:none}
+#sp .rt{transform-origin:330px 238px;transform-box:view-box}
+#menu h1{font-size:clamp(3.2rem,11vw,6.6rem)}
+.mi-in{max-width:40rem;margin:0 auto}
+@media (min-width:900px){.mi-in{margin:0 0 0 max(2rem,9vw)}#menu .sub{font-size:1.15rem}}
+.lh{width:clamp(9rem,26vw,24rem)}
+#flyer{width:5.2rem;height:5.2rem}
+@media (prefers-reduced-motion:reduce){.lbf,.bfs.loop .wl,.bfs.loop .wr{animation:none!important}}
+</style>
+</head>
+<body>
+<div id="loader" role="status" aria-label="Loading Social is strange quiz"><div class="lbf" id="lbf"></div></div>
+
+<div id="menu" style="display:none">
+<div id="flyer"></div>
+<svg class="lh" viewBox="0 0 160 200" aria-hidden="true"><path d="M0 200V178Q40 166 80 176T160 170V200z" fill="#05081a"/><path class="beam" d="M131 44L-300 -40V120z" fill="#f0b34a"/><path d="M118 176L124 62h14l6 114z" fill="#0b1230"/><path d="M122 92h20M120 124h24" stroke="#d6336c" stroke-width="7"/><rect x="121" y="44" width="20" height="18" fill="#0b1230"/><path d="M118 44h26l-13-16z" fill="#0b1230"/></svg>
+<div class="mi-in">
+<h1 class="rv" style="--i:0">Social is strange quiz</h1>
+<svg class="ul rv" style="--i:1" viewBox="0 0 360 16" aria-hidden="true"><path d="M4 10C70 2 150 14 230 7S330 5 356 9"/></svg>
+<p class="sub rv" style="--i:2">Chapter 1: Power-sharing. Twenty questions in three parts.</p>
+<button class="mi rv" style="--i:3" id="mBegin"><span class="mk" data-bf></span>Begin quiz</button>
+<button class="mi rv" style="--i:4" id="mHelp"><span class="mk" data-bf></span>How to play</button>
+<div id="help" class="hide"><b style="font:700 26px Caveat,cursive">How it works</b><ul><li>Tap an answer to lock it in.</li><li>Wrong? Rewind and try again. Only your first tap scores.</li><li>Skip a question and it returns at the end.</li><li>Parts: General, Assertion and reason, Pick the right statements.</li></ul></div>
+<p class="foot rv" style="--i:5">Built from past board paper patterns.</p>
+</div>
+</div>
+
+<div id="cam" aria-hidden="true">
+<svg class="cm" viewBox="0 0 500 500"><g class="jt">
+<g class="burst" id="burst"><path id="star"/></g>
+<path d="M104 90L165 62L412 90L350 120Z"/><path d="M135 86L372 112M150 76L390 100" opacity=".6"/>
+<path class="fill" d="M104 90L350 120V172L112 146Z"/><path d="M118 114L342 142V164L118 140Z"/>
+<path d="M350 120L412 90L420 142L350 172Z"/><path d="M362 118V164M376 111V157M390 104V150M404 97V143" opacity=".8"/>
+<path d="M132 190L352 210V270L128 258Z"/><path d="M150 200L212 205V238L150 232Z"/><path d="M160 214L200 218M160 224L196 228"/>
+<circle cx="250" cy="237" r="27"/><path d="M240 251L250 222L260 251"/><path d="M302 216L350 220V256L302 252Z"/>
+<path d="M112 262L352 272V378L114 346Z"/><path d="M352 272L425 238L436 266V332L352 380Z"/><path d="M366 268V372M380 262V362M394 256V352M408 250V342M422 244V335" opacity=".8"/>
+<path class="lite" d="M122 316L342 345V362L122 332Z"/>
+<g clip-path="url(#cl)"><g id="photo"><path d="M126 328L338 356V428L126 400Z" style="fill:#05060c"/><path d="M138 346L326 371M138 358L326 383M138 370L326 395M138 382L326 407M138 394L326 419"/></g></g>
+</g><defs><clipPath id="cl"><rect x="90" y="332" width="300" height="200"/></clipPath></defs></svg>
+<div class="flash" id="flash"></div>
+</div>
+
+<div id="rw" aria-hidden="true"><div class="rwcard"><svg id="sp" viewBox="0 0 660 616"></svg></div></div>
+
+<svg id="scene" viewBox="0 0 160 200" aria-hidden="true"><path d="M0 200V178Q40 166 80 176T160 170V200z" fill="#05081a"/><path d="M118 176L124 62h14l6 114z" fill="#0b1230"/><path d="M122 92h20M120 124h24" stroke="#d6336c" stroke-width="7"/><rect x="121" y="44" width="20" height="18" fill="#0b1230"/><path d="M118 44h26l-13-16z" fill="#0b1230"/></svg>
+<div class="wrap" id="wrap">
+<header><div class="bfw" id="bfw"></div><h1>Social is strange quiz</h1><button class="link hide" id="rb">Results</button></header>
+<div class="dots hide" id="dots" aria-hidden="true"></div>
+<main id="app" aria-live="polite"></main>
+</div>
+<script>
+var P=["General","Assertion and reason","Pick the right statements"];
+var ARO=["Both (A) and (R) are true and (R) is the correct explanation of (A).","Both (A) and (R) are true, but (R) is not the correct explanation of (A).","(A) is true, but (R) is false.","(A) is false, but (R) is true."];
+function g(q,o,a,e,y){return{p:0,q:q,o:o,a:a,e:e,y:y}}
+function r(A,R,a,e){return{p:1,A:A,R:R,o:ARO,a:a,e:e}}
+function m(q,o,a,e){return{p:2,q:q,o:o,a:a,e:e}}
+var Q=[
+g("Belgium solved its problem of majoritarianism by strengthening which type of government?",["Unitary","Presidential","Federal","Parliamentary"],2,"Belgium moved from a unitary to a federal set-up and gave many central powers to its regional governments.",1),
+g("Which group is in majority in Sri Lanka?",["Tamil-speakers","Sinhala-speakers","Telugu-speakers","English-speakers"],1,"Sinhala-speakers are about 74 per cent of the population. Tamil-speakers are about 18 per cent.",1),
+g("Majoritarianism is the belief that…",["the majority community can rule as it wishes, disregarding the minority","the minority should rule to protect itself","power should be divided equally among all groups","judges should rule instead of elected leaders"],0,"Majoritarianism lets the majority ignore the wishes and needs of the minority. Sri Lanka is the example.",0),
+g("In 1956, an Act in Sri Lanka recognised which language as the only official language?",["English","Tamil","Sinhala","Sinhala and Tamil both"],2,"The 1956 Act made Sinhala the only official language and disregarded Tamil, which deepened Tamil alienation.",0),
+g("Apart from the central and state governments, Belgium has a government elected by one language community, wherever its members live. It handles cultural, educational and language issues. What is it called?",["State government","Brussels government","Central government","Community government"],3,"The community government is elected by Dutch, French and German-speaking people separately.",0),
+g("Division of power between higher and lower levels of government, such as Union, State and Panchayat, is called…",["horizontal distribution","vertical distribution","community government","coalition government"],1,"Power shared among governments at different levels is vertical. Federal division of power is one form of it.",0),
+g("What share of Belgium’s population lives in the Flemish region and speaks Dutch?",["40 per cent","80 per cent","59 per cent","1 per cent"],2,"59 per cent are Dutch-speaking. About 40 per cent are French-speaking and 1 per cent German-speaking.",0),
+g("Power shared among the legislature, executive and judiciary is called…",["vertical distribution","horizontal distribution","community government","coalition government"],1,"Organs at the same level use different powers and check each other. This is the system of checks and balances.",1),
+r("Belgium avoided civic strife between its two major communities.","Between 1970 and 1993, Belgium amended its constitution four times to work out power sharing.",0,"Both are true. The amended constitution created the power-sharing arrangement that kept peace."),
+r("Sri Lankan Tamils launched struggles for recognition of Tamil as an official language.","The civil war in Sri Lanka ended in 2009.",1,"Both are true, but the end date of the war does not explain the Tamil struggle for language recognition."),
+r("Power sharing is the very spirit of democracy.","Belgium has a ‘community government’.",1,"Both are true. Belgium’s community government is one example of power sharing, not the reason it is the spirit of democracy."),
+r("Power sharing reduces the possibility of conflict between social groups.","Tyranny of the majority harms only the minority and never the majority.",2,"(A) is true. (R) is false because tyranny of the majority often affects the majority adversely as well."),
+r("The Sri Lankan government granted regional autonomy to Tamil-populated provinces.","Majoritarian measures increased the alienation of Sri Lankan Tamils.",3,"(A) is false: the demand for more autonomy was repeatedly denied. (R) is true."),
+r("In a democracy, political power should be distributed among as many citizens as possible.","People are the source of all political power in a democracy.",0,"Both are true. Because power belongs to the people, it should be spread widely."),
+m("Which statements about the Belgian model are correct?\nI. Dutch and French-speaking ministers are equal in number in the central government.\nII. State governments are subordinate to the Central government.\nIII. Brussels has a separate government with equal representation of both communities.\nIV. The community government is elected by a language community wherever its people live.",["I, II and III","I, III and IV","II, III and IV","I, II and IV"],1,"Statement II is wrong: Belgium’s state governments are not subordinate to the Central government."),
+m("Which of these are arguments in favour of power sharing? Power sharing:\nA. reduces conflict among communities\nB. decreases the possibility of arbitrariness\nC. delays the decision-making process\nD. accommodates diversities\nE. increases instability and divisiveness\nF. promotes people’s participation in government\nG. undermines the unity of a country",["A, B, D, F","A, C, E, F","A, B, D, G","B, C, D, G"],0,"C, E and G are arguments against power sharing."),
+m("Which of these were majoritarian measures in Sri Lanka?\nI. The 1956 Act making Sinhala the only official language\nII. Preferential policies for Sinhala applicants for university and government jobs\nIII. A constitution that said the state shall protect and foster Buddhism\nIV. Recognising Tamil as a co-official language",["II, III and IV","I, II and IV","I, II and III","I, III and IV"],2,"Statement IV is wrong. Tamil was disregarded, not recognised."),
+m("Match the form of power sharing with its example.\n1. Among organs of government\n2. Among governments at different levels\n3. Among different social groups\n4. Among two or more political parties\nExamples: A. Community government  B. Separation of powers  C. Coalition government  D. Federal government",["1-D, 2-A, 3-B, 4-C","1-B, 2-C, 3-D, 4-A","1-B, 2-D, 3-A, 4-C","1-C, 2-D, 3-A, 4-B"],2,"Separation of powers, federal government, community government and coalition government in that order."),
+m("Consider these statements on Belgium and Sri Lanka.\nA. In Belgium, the Dutch-speaking majority tried to impose its domination on the French-speaking minority.\nB. In Sri Lanka, government policies sought to ensure Sinhala-speaking dominance.\nC. Sri Lankan Tamils demanded a federal arrangement to protect their culture, language and equal opportunity.\nD. Belgium’s change from a unitary to a federal government prevented a division of the country on linguistic lines.\nWhich are correct?",["A, B, C and D","A, B and D","C and D","B, C and D"],3,"Statement A is wrong: Belgian leaders chose accommodation instead of domination."),
+m("Which statements about reasons for power sharing are correct?\nI. Prudential reasons stress that power sharing brings better outcomes.\nII. Moral reasons treat the very act of power sharing as valuable.\nIII. Power sharing is needed only in big countries with regional divisions.\nIV. Imposing the majority’s will may look attractive now but harms national unity in the long run.",["I, II and IV","I, III and IV","II, III and IV","I, II and III"],0,"Statement III is wrong. Every society can benefit from some form of power sharing.")
+];
+
+var $=function(s){return document.querySelector(s)};
+var RM=!!(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches);
+function wait(ms){return new Promise(function(r){setTimeout(r,ms)})}
+var app=$("#app"),dots=$("#dots"),rb=$("#rb"),wrap=$("#wrap"),menu=$("#menu"),loader=$("#loader"),cam=$("#cam"),rw=$("#rw"),bfw=$("#bfw");
+var queue,res,done,skipped,tries,locked,busy=false,audioCtx=null;
+
+/* butterfly, redrawn from the reference: flaps, flies off, a new one flies in */
+function bfSVG(c){var W='<path d="M49 52C42 33 24 19 13 27C4 35 12 52 49 56Z"/><path class="sk" d="M48 51C41 35 26 22 15 29C7 37 15 50 48 55"/><path d="M49 57C35 59 22 69 27 81C34 90 47 78 49 57Z"/><path class="sk" d="M48 58C36 61 25 70 29 79C35 87 45 77 48 58"/><path class="vn" d="M49 53C38 40 28 31 17 28M49 54C36 45 23 40 11 38M49 55C36 51 23 49 13 48M49 52C42 38 35 29 27 24M49 58C40 66 32 74 28 80M49 58C38 63 30 68 25 73M49 59C44 69 40 77 37 84"/>';
+return'<svg class="bfs '+c+'" viewBox="0 0 100 100" aria-hidden="true"><g transform="rotate(-32 50 55)"><g class="wl">'+W+'</g><g transform="translate(100 0) scale(-1 1)"><g class="wr">'+W+'</g></g><path class="bd" d="M50 39C49.3 49 49.3 63 50 76M50 40C47 32 43 28 39 27M50 40C53 32 57 28 61 27"/><path class="sk" d="M49.2 42V72"/></g></svg>'}
+bfw.innerHTML=bfSVG("");$("#lbf").innerHTML=bfSVG("loop");$("#flyer").innerHTML=bfSVG("fast");
+document.querySelectorAll("[data-bf]").forEach(function(e){e.innerHTML=bfSVG("still")});
+
+/* spiral loader: three hand-jittered variants shown in steps, like line boil */
+function spiral(seed){var s=seed;function rnd(){s=s*16807%2147483647;return s/2147483647-.5}
+var cx=330,cy=238,ph=rnd()*6;function P(t,j){var a=t*6.2832,r=12+50*t+Math.sin(t*5+ph)*2.4+(j?rnd()*1.8:0);return[cx+r*Math.sin(a),cy-r*Math.cos(a)]}
+var d=[],n=170;for(var i=0;i<=n;i++){var p=P(.1+3.74*i/n,1);d.push(p[0].toFixed(1)+" "+p[1].toFixed(1))}
+var b=P(3,0),x=P(3.935,0),k=13,o=rnd()*3;
+return'<g class="bo" transform="translate('+(rnd()*3).toFixed(1)+' '+(rnd()*3).toFixed(1)+') rotate('+(rnd()*.9).toFixed(2)+' 330 300)"><g class="rt"><path class="ln" d="M'+d.join("L")+'"/><circle class="ball" cx="'+b[0].toFixed(1)+'" cy="'+b[1].toFixed(1)+'" r="19"/><path class="x" d="M'+(x[0]-k)+' '+(x[1]-k)+'L'+(x[0]+k)+' '+(x[1]+k)+'M'+(x[0]+k)+' '+(x[1]-k)+'L'+(x[0]-k)+' '+(x[1]+k)+'"/></g><text x="330" y="'+(512+o)+'">This action will have</text><text x="330" y="'+(582+o)+'">consequences…</text></g>'}
+$("#sp").innerHTML=spiral(11)+spiral(47)+spiral(93);
+/* camera starburst + rewind ticks */
+(function(){var p=[],cxs=245,cys=88;for(var i=0;i<28;i++){var a=i*Math.PI/14-Math.PI/2,r=i%2?58:112+(i%4)*8;p.push((cxs+r*Math.cos(a)*1.25).toFixed(0)+" "+(cys+r*Math.sin(a)*.8).toFixed(0))}$("#star").setAttribute("d","M"+p.join("L")+"Z");
+var t="";for(var j=0;j<24;j++){var a2=j*Math.PI/12,l=j%6?4:9;t+='<line x1="'+(60+46*Math.sin(a2)).toFixed(1)+'" y1="'+(60-46*Math.cos(a2)).toFixed(1)+'" x2="'+(60+(46-l)*Math.sin(a2)).toFixed(1)+'" y2="'+(60-(46-l)*Math.cos(a2)).toFixed(1)+'"/>'}t=0})();
+
+function playFx(type){try{var C=window.AudioContext||window.webkitAudioContext;if(!C)return;if(!audioCtx)audioCtx=new C();if(audioCtx.state==="suspended")audioCtx.resume();var n=audioCtx.currentTime,o=audioCtx.createOscillator(),g=audioCtx.createGain();o.connect(g);g.connect(audioCtx.destination);
+if(type==="click"){o.type="triangle";o.frequency.setValueAtTime(1250,n);o.frequency.exponentialRampToValueAtTime(160,n+.05);g.gain.setValueAtTime(.065,n);g.gain.exponentialRampToValueAtTime(.001,n+.055);o.start(n);o.stop(n+.06)}
+else{o.type="sine";o.frequency.setValueAtTime(220,n);o.frequency.exponentialRampToValueAtTime(540,n+1.15);g.gain.setValueAtTime(.035,n);g.gain.exponentialRampToValueAtTime(.001,n+1.25);o.start(n);o.stop(n+1.28)}}catch(e){}}
+
+/* boot: spiral loader, then menu */
+function dismiss(){if(loader.dataset.d)return;loader.dataset.d=1;var a=loader.animate([{opacity:1},{opacity:0}],{duration:RM?1:1100,easing:"cubic-bezier(.4,0,.2,1)",fill:"forwards"});a.onfinish=function(){loader.style.display="none"};menu.classList.add("on")}
+(function(){var t0=Date.now();Promise.all([document.fonts?document.fonts.ready:0,wait(RM?500:3600)]).then(dismiss);setTimeout(dismiss,6500);loader.onclick=function(){if(Date.now()-t0>900){playFx("click");dismiss()}}})();
+
+/* menu */
+var items=[$("#mBegin"),$("#mHelp")];
+function sel(b){items.forEach(function(x){x.classList.toggle("sel",x===b)})}
+items.forEach(function(b){b.onpointerenter=b.onfocus=function(){sel(b)}});sel(items[0]);
+$("#mHelp").onclick=function(){playFx("click");$("#help").classList.toggle("hide")};
+$("#mBegin").onclick=function(){if(busy)return;shutter(function(){menu.style.display="none";wrap.style.display="flex";start();developIn(app.querySelector(".card"),0)},menu)};
+function showMenu(){$("#scene").classList.remove("on");menu.getAnimations().forEach(function(a){a.cancel()});wrap.style.display="none";menu.style.display="block";dots.classList.add("hide");rb.classList.add("hide")}
+menu.style.display="block";
+
+/* photo-click transition: old card fades, camera flashes, photo ejects, new card develops */
+function developIn(c,d){if(!c)return;c.animate([{opacity:0,filter:"brightness(2.4) contrast(.55) blur(7px) sepia(.7)",transform:"translateY(22px) scale(.96) rotate(-2.5deg)"},{opacity:.9,filter:"brightness(1.5) contrast(.8) blur(3px) sepia(.35)",offset:.45},{opacity:1,filter:"none",transform:"rotate(-.5deg)"}],{duration:800,delay:d||0,easing:"cubic-bezier(.2,.7,.2,1)",fill:"both"})}
+async function snap(cb){if(busy)return;busy=true;if(RM){cb();busy=false;return}
+var old=app.querySelector(".card");
+if(old)old.animate([{opacity:1},{opacity:0,transform:"translateY(-.9rem) scale(.97)",filter:"blur(4px)"}],{duration:200,easing:"ease-in",fill:"forwards"});
+await wait(old?190:0);cb();developIn(app.querySelector(".card"),0);await wait(700);busy=false}
+async function shutter(cb,old){busy=true;if(RM){cb();busy=false;return}
+if(old)old.animate([{opacity:1},{opacity:0,filter:"blur(4px)"}],{duration:200,fill:"forwards"});
+cam.style.display="grid";cam.animate([{opacity:0},{opacity:1}],{duration:130,fill:"forwards"});
+$(".cm").animate([{transform:"scale(.86) rotate(-3deg)"},{transform:"none"}],{duration:220,easing:"cubic-bezier(.2,.9,.3,1.2)",fill:"forwards"});
+await wait(150);playFx("click");setTimeout(function(){playFx("click")},70);
+$("#burst").animate([{opacity:0,transform:"scale(.4)"},{opacity:1,transform:"scale(1)",offset:.35},{opacity:0,transform:"scale(1.2)"}],{duration:380,easing:"ease-out"});
+$("#flash").animate([{opacity:0},{opacity:.95,offset:.2},{opacity:0}],{duration:440});
+$("#photo").animate([{transform:"translateY(-80px)"},{transform:"translateY(14px)"}],{duration:440,delay:110,easing:"cubic-bezier(.3,.7,.2,1)",fill:"forwards"});
+await wait(110);cb();
+await wait(420);cam.animate([{opacity:1},{opacity:0}],{duration:220,fill:"forwards"});
+await wait(230);cam.style.display="none";$("#photo").getAnimations().forEach(function(a){a.cancel()});cam.getAnimations().forEach(function(a){a.cancel()});busy=false}
+
+/* quiz */
+function start(){$("#scene").classList.add("on");queue=Q.map(function(_,i){return i});res={};done={};skipped={};tries=[];locked=false;dots.classList.remove("hide");rb.classList.remove("hide");paint()}
+function paintDots(){var h="";for(var i=0;i<Q.length;i++){var c="";if(done[i])c=res[i]===1?"c":"w";else if(skipped[i])c="s";if(queue.length&&queue[0]===i)c+=" n";h+='<i class="'+c+'"></i>'}dots.innerHTML=h}
+function skipTo(i){snap(function(){skipped[i]=true;queue.push(queue.shift());paint()})}
+function paint(){paintDots();if(!queue.length)return results();var i=queue[0],d=Q[i];tries=[];locked=false;
+var body=d.p===1?'<div class="ar"><p><b>A</b>'+d.A+'</p><p><b>R</b>'+d.R+'</p></div><div class="q">Choose the correct option.</div>':'<div class="q">'+d.q+'</div>';
+var opts=d.o.map(function(t,k){return'<button class="opt" data-k="'+k+'"><b>'+"ABCD"[k]+'</b><span>'+t+'</span></button>'}).join("");
+app.innerHTML='<section class="card"><div class="ch"><span class="part p'+d.p+'">Part '+(d.p+1)+': '+P[d.p]+'</span><span class="qn">Question '+(i+1)+' of 20</span></div>'+(d.y?'<span class="tag">Seen in a past paper</span>':'')+body+'<div id="opts">'+opts+'</div><div id="fb"></div><div class="row" id="ctl"><button class="btn" id="sk"'+(queue.length<2?' disabled':'')+'>Skip</button></div></section>';
+app.querySelectorAll(".opt").forEach(function(b){b.onclick=pick});$("#sk").onclick=function(){skipTo(i)}}
+function pick(e){var el=e.currentTarget,k=+el.getAttribute("data-k"),i=queue[0],d=Q[i];if(locked||busy||tries.indexOf(k)>-1)return;
+if(res[i]===undefined)res[i]=k===d.a?1:0;locked=true;playFx("click");pickEnd(el,k,i,d)}
+function pickEnd(el,k,i,d){
+if(k===d.a){el.classList.add("ok");reveal(i);return}
+tries.push(k);el.classList.add("bad");el.disabled=true;
+app.querySelectorAll(".opt").forEach(function(o,n){o.style.animationDelay=n*45+"ms";o.classList.add("fallen")});
+$("#fb").innerHTML='<div class="note"><b>Not this timeline.</b>Rewind and pick again, or see the answer.</div>';
+$("#ctl").innerHTML='<button class="btn rw" id="rwb">Rewind</button><button class="btn" id="sa">Show answer</button>';
+$("#rwb").onclick=function(){rewind(i)};
+$("#sa").onclick=function(){if(busy)return;app.querySelectorAll(".opt").forEach(function(o){o.classList.remove("fallen");o.style.animationDelay="0ms";o.classList.add("rising")});app.querySelectorAll(".opt")[d.a].classList.add("ok");reveal(i)}}
+async function rewind(i){if(busy)return;busy=true;var card=app.querySelector(".card");
+if(RM){clearBad(i);busy=false;return}
+playFx("rewind");
+var note=$("#fb .note");if(note)note.animate([{opacity:1,transform:"rotate(.4deg)"},{opacity:0,transform:"rotate(.4deg) translateY(0.5rem)",filter:"blur(3px)"}],{duration:260,easing:"ease-in",fill:"forwards"});
+rw.style.display="grid";rw.animate([{opacity:0},{opacity:1}],{duration:320,fill:"forwards"});
+$(".rwcard").animate([{transform:"scale(.82) rotate(10deg)",opacity:0},{transform:"none",opacity:1}],{duration:360,easing:"cubic-bezier(.2,.9,.3,1.1)",fill:"forwards"});
+document.querySelectorAll("#sp .rt").forEach(function(g){g.animate([{transform:"rotate(0)"},{transform:"rotate(-540deg)"}],{duration:1850,easing:"cubic-bezier(.45,0,.25,1)"})});
+card.animate([{filter:"none"},{filter:"blur(2.5px) saturate(1.28) hue-rotate(-8deg)",offset:.25},{filter:"blur(2px) saturate(1.2) hue-rotate(-5deg)",offset:.72},{filter:"none"}],{duration:1850});
+bfw.classList.remove("spin","fly");void bfw.offsetWidth;bfw.classList.add("spin");
+await wait(280);clearBad(i);
+await wait(1350);rw.animate([{opacity:1},{opacity:0}],{duration:350,fill:"forwards"});
+await wait(360);rw.style.display="none";rw.getAnimations({subtree:true}).forEach(function(a){a.cancel()});bfw.classList.remove("spin");busy=false}
+function clearBad(i){$("#fb").innerHTML="";locked=false;
+var opts=app.querySelectorAll(".opt");
+opts.forEach(function(o,n){o.classList.remove("fallen","rising");o.style.animationDelay=(opts.length-1-n)*110+"ms";void o.offsetWidth;o.classList.add("rising")});
+$("#ctl").innerHTML='<button class="btn" id="sk2"'+(queue.length<2?' disabled':'')+'>Skip</button>';$("#sk2").onclick=function(){skipTo(i)}}
+function reveal(i){locked=true;done[i]=true;paintDots();var d=Q[i],good=res[i]===1;
+app.querySelectorAll(".opt").forEach(function(o){o.disabled=true});
+if(good&&!RM){bfw.classList.remove("spin","fly");void bfw.offsetWidth;bfw.classList.add("fly")}
+$("#fb").innerHTML='<div class="note"><b>'+(good?"Right on the first try.":"Answer revealed.")+'</b>'+d.e+'</div>';
+$("#ctl").innerHTML='<button class="btn main" id="nx">'+(queue.length>1?"Next question":"See results")+'</button>';
+$("#nx").onclick=function(){if(busy)return;shutter(function(){queue.shift();paint();developIn(app.querySelector(".card"),0)},app.querySelector(".card"))}}
+function results(){paintDots();var s=0,n=0,pp=[0,0,0],pt=[0,0,0];Q.forEach(function(d,i){pt[d.p]++;if(res[i]===1){s++;pp[d.p]++}if(done[i])n++});
+var msg=s>=17?"You have the whole timeline in hand.":s>=12?"Strong. A few moments to rewind.":"Read the chapter once more, then try again.";
+app.innerHTML='<section class="card"><h2>Results</h2><div class="big">'+s+'<small> / 20</small></div><p>'+msg+' Answered: '+n+' of 20'+(queue.length?', still open: '+queue.length:'')+'.</p><ul class="sum">'+P.map(function(t,k){return'<li><span>Part '+(k+1)+': '+t+'</span><span>'+pp[k]+' / '+pt[k]+'</span></li>'}).join("")+'</ul><div class="row">'+(queue.length?'<button class="btn rw" id="bk">Back to open questions</button>':'')+'<button class="btn" id="mm">Main menu</button><button class="btn main" id="ag">Play again</button></div></section>';
+if(queue.length)$("#bk").onclick=function(){snap(paint)};
+$("#mm").onclick=function(){snap(showMenu)};$("#ag").onclick=function(){snap(start)}}
+rb.onclick=function(){snap(results)};
+</script>
+</body>
+</html>
